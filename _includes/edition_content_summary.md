@@ -50,6 +50,19 @@
         data-goatcounter-title="{{page.name}}.pdf"
         data-goatcounter-referrer="edition-summary"><strong>{{ page.slug }}.pdf</strong></a></td>
     </tr>
+    {% if page.page_count_tab %}
+      <tr>
+        <td>Tab page count </td><td itemprop="page-count-tab">{{ page.page_count_tab }}</td>
+      </tr>
+    {% endif %}
+    {% if page.has_tab_edition %}
+    <tr>
+      <td>Tab PDF </td><td itemprop="tab-pdf"><a href="{{ pdf_tab_path | absolute_url }}"
+        data-goatcounter-click="{{pdf_tab_path}}"
+        data-goatcounter-title="{{page.name}}-tab.pdf"
+        data-goatcounter-referrer="edition-summary"><strong>{{ page.slug }}-tab.pdf</strong></a></td>
+    </tr>
+    {% endif %}
     {% if page.video %}
     <tr>
       <td>Video </td>
