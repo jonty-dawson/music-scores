@@ -260,6 +260,46 @@ define
 #}
 )
 
+
+
+
+stringNumberTwoTextSpanner = #(define-music-function ( stringNumber1 stringNumber2 direction hasEnd) (number? number? ly:dir? boolean?)
+define
+#{
+    \override TextSpanner.direction = #direction
+
+    \override TextSpanner.bound-details.left.text = \markup {
+        \override #'(font-name . "Fira Sans")
+        \fontsize #-3
+        \bold
+        \override #'(circle-padding . 0.35)
+        \override #'(baseline-skip . 2.0)
+
+            \column {
+                \circle
+                #(number->string stringNumber1)
+
+                \circle
+                #(number->string stringNumber2)
+            }
+
+    }
+    \override TextSpanner.style = #'dashed-line
+    \override TextSpanner.dash-period = #1.0
+    \override TextSpanner.dash-fraction = #0.4
+    \override TextSpanner.bound-details.left.attach-dir = #CENTER
+    %\override TextSpanner.bound-details.right.attach-dir = #RIGHT
+    \override TextSpanner.bound-details.right.text = #(if (eq? #'hasEnd #t) (spannerEndLine #'direction) (spannerEndNone))
+    \override TextSpanner.bound-details.left.padding = #0.25
+    \override TextSpanner.bound-details.right.padding = #-0.25
+    \override TextSpanner.bound-details.left-broken.text = ##f
+    \override TextSpanner.bound-details.right-broken.text = ##f
+    \override TextSpanner.bound-details.left.stencil-align-dir-y = #-0.25
+    \override TextSpanner.bound-details.left.Y = #0.5
+    \override TextSpanner.bound-details.right.Y = #0.5
+#}
+)
+
 trillAdjustForFingering = {
     \override Script.script-priority = #0
     \override Fingering.script-priority = #200
@@ -446,3 +486,49 @@ slashII = {
 slashIII = {
   \slash 45 0.8 0.6
 }
+
+
+
+bracketedMarkup = #(define-music-function (staffPosition text) (number? string?)
+    #{
+        -\tweak TextScript.outside-staff-priority ##f
+        -\tweak TextScript.Y-offset #staffPosition
+        -\tweak TextScript.X-offset #0.5
+        -\markup { \fontsize #3 \vcenter \halign #0 #text }
+
+    #}
+)
+
+setMinimumFret = #(define-music-function  (fret restrainOpenStrings) (number? boolean?)
+    #{
+        \tag #'tab {
+        \set minimumFret = #fret
+        \set TabStaff.restrainOpenStrings = #restrainOpenStrings
+        }
+    #}
+)
+
+unsetMinimumFret = #(define-music-function  () ()
+    #{
+        \tag #'tab {
+        \unset minimumFret
+        \unset TabStaff.restrainOpenStrings
+        }
+    #}
+)
+
+
+
+fingerTag = #(define-music-function (fingering tag) (fingering-event? symbol?)
+    #{
+        \tag #tag #fingering
+    #}
+)
+
+fingerDetail = #(define-music-function (fingering) (fingering-event?)
+    #{
+        \tag #'fingerDetail #fingering
+    #}
+)
+
+#'bloop
