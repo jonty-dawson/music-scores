@@ -10,7 +10,7 @@ mSkipTypesetting = ##f
     left_title = \markup { \fontsize #1 "Guitar" }
     copyright = "Copyright © 2025 Jonty Dawson"
     tagline = \markup { \concat {"Jonty Dawson • " \fromproperty #'header:work_title }}
-    version = "1.0.0"
+    version = "1.0.1"
 }
 
 \include "../common/solo-guitar-layout.ily"
@@ -50,7 +50,7 @@ mSkipTypesetting = ##f
             \time 3/4
 
             \once \override Score.MetronomeMark.outside-staff-padding = #2
-            \tempo "Mediun waltz" 4 = 120
+            \tempo "Medium waltz" 4 = 120
 
             \override Staff.DynamicTextSpanner.bound-details.left.padding = #1.0
             \override Staff.DynamicTextSpanner.bound-details.right.padding = #1.0
